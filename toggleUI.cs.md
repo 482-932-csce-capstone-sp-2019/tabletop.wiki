@@ -1,0 +1,1 @@
+This script provides functionality for toggling the UI on and off.
