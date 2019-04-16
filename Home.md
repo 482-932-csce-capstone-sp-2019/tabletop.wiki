@@ -15,6 +15,4 @@ Index page for documentation
 
 - [buildTileMenu.cs](/ryanmeyers/capstone/wiki/buildTileMenu.cs)
 - [SaveFileDropdown.cs](/ryanmeyers/capstone/wiki/SaveFileDropdown.cs)
-
-
-
+- [toggleUI.cs](/ryanmeyers/capstone/wiki/toggleUI.cs)
