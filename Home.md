@@ -1,5 +1,5 @@
 # Index
 Index page for documentation
 
-link to world.cs page
+[World.cs](ryanmeyers/capstone/wiki/World.cs)
 
