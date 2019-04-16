@@ -3,4 +3,7 @@ Index page for documentation
 
 - [World.cs](/ryanmeyers/capstone/wiki/World.cs) 
 - [buildMode.cs](/ryanmeyers/capstone/wiki/buildMode.cs)
-
+- [Chunk.cs](/ryanmeyers/capstone/wiki/Chunk.cs)
+- [GridMesh.cs](/ryanmeyers/capstone/wiki/GridMesh.cs)
+- [IMG2Sprite.cs](/ryanmeyers/capstone/wiki/IMG2Sprite.cs)
+- [mapImport.cs](/ryanmeyers/capstone/wiki/mapImport.cs)
