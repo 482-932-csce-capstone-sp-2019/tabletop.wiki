@@ -7,3 +7,6 @@ Index page for documentation
 - [GridMesh.cs](/ryanmeyers/capstone/wiki/GridMesh.cs)
 - [IMG2Sprite.cs](/ryanmeyers/capstone/wiki/IMG2Sprite.cs)
 - [mapImport.cs](/ryanmeyers/capstone/wiki/mapImport.cs)
+- [resizeTool.cs](/ryanmeyers/capstone/wiki/resizeTool.cs)
+- [SpriteManager.cs](/ryanmeyers/capstone/wiki/SpriteManager.cs)
+
