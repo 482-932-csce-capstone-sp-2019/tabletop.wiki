@@ -1,5 +1,3 @@
-# World.cs
-
 The World class is the most important class in the codebase. It handles the whole world’s behavior in the map editor.
 
 ## Structs
