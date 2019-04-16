@@ -9,4 +9,5 @@ Index page for documentation
 - [mapImport.cs](/ryanmeyers/capstone/wiki/mapImport.cs)
 - [resizeTool.cs](/ryanmeyers/capstone/wiki/resizeTool.cs)
 - [SpriteManager.cs](/ryanmeyers/capstone/wiki/SpriteManager.cs)
+- [Tile.cs](/ryanmeyers/capstone/wiki/Tile.cs)
 
