@@ -15,8 +15,7 @@ mode is for creating and editing maps.
   - Instantiates the class variable `world` to the current World.
 
 - `void Update()`
-  - Update runs once per frame. In this context, Update works to take
-    user input and figure out what to do with it.
+  - [Update](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) is a special Unity function that runs once per frame. In this context, Update works to process user input and figure out what to do with it.
 - `public static Texture2D selectionTexture`
   - selectionTexture does something (TODO: write this one)
 - `public static void DrawScreenRect(Rect rect, Color color)`
@@ -28,5 +27,6 @@ mode is for creating and editing maps.
 - `void OnGUI()`
   - Calls `GetScreenRect`, `DrawScreenRect` and `DrawScreenRectBorder` if `isSelecting` is true, using all of the helper methods to draw the rectangle.
 - `public static Bounds GetViewportBounds(Camera camera, Vector3 screenPosition1, Vector3 screenPosition2)`
-  - ask about this one
+  - TODO: let Ryan explain
 - `public bool IsWithinSelectionBounds(Tile tile)`
+	- TODO: let Ryan explain
