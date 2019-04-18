@@ -2,17 +2,17 @@
 - `bool isSelecting = false`
 - `Vector3 mousePosition1`
 - `static Texture2D _selectionTexture`
-- `public GameObject importedMap
+- `public GameObject importedMap`
 - `public GameObject confirmation`
 - `private float scale`
 
 ## Functions
 - `Update()`
-
+	- Update checks for mouse input. If it detects input, it saves the location and begins selecting. Selection is ended whenever the user lets go of the mouse button.  
 - `public static Texture2D selectionTexture`
-
+	- This defines the texture that is drawn on the screen so that the user can see the area that they are selecting.
 - `public static void DrawScreenRect( Rect rect, Color color )`
-
+	- 
 - `public static void DrawScreenRectBorder( Rect rect, float thickness, Color color )`
 
 - `public static Rect GetScreenRect( Vector3 screenPosition1, Vector3 screenPosition2 )`
