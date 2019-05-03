@@ -6,7 +6,9 @@ The World class is the most important class in the codebase. It handles the whol
   - Fields:
     - `List<playerLocation> players`
     - `List<serializableChunk> map`
-  - This struct is used for serializing map data, which is done in order to save/load maps to/from binary files. The struct contains two Lists. The `players` list is built of `playerLocation` structs, and the `map` list is built of `serializableChunk` structs, which are described below.
+    - `serializedImportedMap importedMap`
+    - `List<serializedTerrain> terrain`
+  - This struct is used for serializing map data, which is done in order to save/load maps to/from binary files. The structs used to build this struct are described below.
 - `public struct serializableChunk`
   - Fields:
     - `int x, y, size`
@@ -16,6 +18,15 @@ The World class is the most important class in the codebase. It handles the whol
   - Fields:
     - `int id, x, y`
   - This struct uses the `x` and `y` fields to store a player’s position, and the `id` field specifies which player the struct is referencing.
+- `public struct serializedImportedMap`
+  - Fields:
+    - `int width, height`
+    - `byte[] bytes`
+    - `float xScale, yScale`
+- `public struct serializedTerrain`
+  - Fields: 
+    - `int x, y`
+    - `string spriteName`
 
 ## Unity Functions
 
@@ -32,6 +43,8 @@ The `Awake`, `Start`, and `Update` functions are special Unity functions. Thorou
 
 ## Functions
 
+- `private bool IsPointerOverUIObject()`
+  - Checks if the touch input is over a UI object or not.
 - `Vector3 getCenterPoint()`
   - getCenterPoint returns the center of the positions of the player objects.
 - `void FindChunksToLoad()`
@@ -42,14 +55,40 @@ The `Awake`, `Start`, and `Update` functions are special Unity functions. Thorou
   - DeleteChunks deletes all Chunks in the activeMap Dictionary.
 - `Chunk getChunkAt(int x, int y)`
   - getChunkAt returns the Chunk at position (x, y).
-- `public void buildSelection()`
-  - buildSelection iterates through all tiles in tileHighlightMap and calls setTileType on them.
-- `public void createTileHighlightAt(int x, int y)`
+- `public void buildSelection(string whichBuild)`
+  - If whichBuild is "tile", buildSelection iterates through all tiles in tileHighlightMap and calls setTileType on them. If whichBuild is "terrain", buildSelection places terrain sprites at the proper spot.
+- `public void deleteSelection()`
+  - Removes terrain at each tile position specified in tileHighlightMap.Keys.
+- `public void placeTerrainAt(Vector2 tilePosition)`
+  - Places the selected terrain sprite at the specified tile position.
+- `public void placeSpecifiedTerrainAt(Vector2 tilePosition, Sprite specifiedTerrain)`
+  - Takes a specified terrain sprite and places it at the specified tile position.
+- `public void placePlaceholderTerrainAt(Vector2 tilePosition)`
+  - Places a placeholder terrain at the specified tile position.
+- `void placeLargeSprites(Vector2 spriteTileDimensions)`
+  - Places larger sprites (larger than 16x16) by determining if there is sufficient space for them. Places them at the bottom left tile of the selection (root). 
+- `public bool arePlaceholdersWithinSelection(List<Vector2> placeholders)`
+  - Returns false if any placeholder is not present in tileHighlightMap.
+- `public void removeTerrainTransparency()`
+  - Removes the transparency on all terrain sprites in tileTerrainMap.
+- `public void removeTerrainAt(Vector2 tilePosition)`
+  - Removes the terrain sprite at a specified tile position.
+- `void UpdateHighlightColor()`
+  - Changes the color of the highlight if to red if the user is currently in build mode or selecting an invalid area.
+- `public void createTileHighlightAt(int x, int y, bool preview = false)`
   - This function creates GameObjects that highlight the proper tiles to show that they have been selected. The object is then added to the tileHighlightMap variable for later use.
-- `public void deleteTileHighlightAt(int x, int y)`
+- `Vector2 getSelectionDimensions()`
+  - Returns the dimensions of the current selection.
+- `Vector2 getBottomLeftOfSelection()`
+  - Gets the position of the bottom left of the current selection. Helper function for getSelectionDimensions.
+- `Vector2 getTopRightOfSelection()`
+  - Gets the position of the top right of the current selection. Helper function for getSelectionDimensions.
+- `Vector2 findMultiSpriteRoot(Vector2 position)`
+  - Finds the root position for a multi-tile sprite (sprites larger than 16x16).
+- `public void deleteTileHighlightAt(int x, int y, bool preview = false)`
   - deleteTileHighlightAt deletes the highlight from a tile at position (x, y).
 - `public void deleteAllTileHighlights()`
-  - deleteAllTileHighlights iterates through tileHighlightMap and destroys each GameObject and clears the map.  
+  - deleteAllTileHighlights iterates through tileHighlightMap and destroys each GameObject and clears the map.
 - `Tile getTileAt(int x, int y)`
   - getTileAt returns the Tile at position (x, y).
 - `Tile getTileAt(float x, float y)`
@@ -60,8 +99,24 @@ The `Awake`, `Start`, and `Update` functions are special Unity functions. Thorou
   - moveUnit moves a Unit from a starting position to a final position, represented by Tiles start and end, respectively.
 - `public void toggleBuildMode()`
   - toggleBuildMode toggles Build Mode on and off.
+- `public void toggleTerrainMode()`
+  - Toggles Terrain mode on and off.
+- `public void toggleDeleteMode()`
+  - Toggles Delete mode on and off.
 - `public void setTileType(string type)`
   - setTileType sets the type of the selected Tile to the selected tile type in Build Mode.
+- `public void setTerrain(string type)`
+  - Sets the selected Terrain to the terrain sprite specified by `type`.
+- `public void setUIInteract(bool status)`
+  - Toggles the `interactable` property for all UI Button and UI Toggle game objects.
+- `public void openLoadMenu(string type)`
+  - Opens the load file menu, displaying all files of type `type`.
+- `public void closeLoadMenu()`
+  - Closes the load mene.
+- `public void openSaveMenu()`
+  - Opens the save menu.
+- `public void closeSaveMenu()`
+  - Closes the save menu.
 - `public void load()`
   - load loads a game state from a binary file.
 - `public void save()`

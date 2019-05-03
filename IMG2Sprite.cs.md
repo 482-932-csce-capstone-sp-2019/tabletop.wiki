@@ -1,4 +1,7 @@
 The IMG2Sprite class handles loading an image and converting it to a Sprite through a series of function calls.
+
+## Functions
+
 - `static Texture2D LoadTexture(string FilePath)`
   - LoadTexture loads a PNG or JPG file from disk to a Texture2D object, returning the object if successful or `null` if it fails.
 - `static Sprite LoadNewSprite(string FilePath, float PixelsPerUnit = 100.0f, SpriteMeshType spriteType = SpriteMeshType.Tight)`

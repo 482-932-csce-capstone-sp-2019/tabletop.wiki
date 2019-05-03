@@ -5,8 +5,6 @@
 - `public GameObject instructions`
 
 ## Functions
-- `Start()`
-	- Start finds the Grid Overlay and the UI game objects.
 - `public void loadImage()`
 	- loadImage allows the user to open a file system dialog to choose a file to load. The function then converts the image to a Sprite using IMG2Sprite.LoadNewSprite,  and calls resizeMode to scale it.
 - `public void resizeMode()`

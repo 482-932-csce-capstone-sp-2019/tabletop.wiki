@@ -20,9 +20,9 @@
 - `void OnGUI()`
 	- OnGUI calls GetScreenRect, DrawScreenRect, and DrawScreenRectBorder to show the user the area they are selecting. It then determines the ratio for how much the image should be scaled up/down.
 - `public static Bounds GetWorldBounds( Camera camera, Vector3 screenPosition1, Vector3 screenPosition2 )`
-	- 
+	- Returns the Bounds defined by the Camera and two screen positions.
 - `public float getSelectionDiagonal()`
-
+	- Returns the length of the diagonal of the selected area.
 - `public void confirm()`
 	- Turns selection off and calls scaleImage.
 - `public void scaleImage()`

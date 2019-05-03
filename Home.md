@@ -3,7 +3,7 @@ Index page for documentation
 - [World.cs](./World.cs)
 - [buildMode.cs](./buildMode.cs)
 - [Chunk.cs](./Chunk.cs)
-- [GridMesh.cs](./GridMesh.cs)
+- [dropdownAutoscroll.cs](./dropdownAutoscroll.cs)
 - [IMG2Sprite.cs](./IMG2Sprite.cs)
 - [mapImport.cs](./mapImport.cs)
 - [resizeTool.cs](./resizeTool.cs)
@@ -13,6 +13,8 @@ Index page for documentation
 
 # UI Scripts
 
+- [buildTerrainMenu.cs](./buildTerrainMenu.cs)
 - [buildTileMenu.cs](./buildTileMenu.cs)
+- [FileIO.cs](./FileIO.cs)
 - [SaveFileDropdown.cs](./SaveFileDropdown.cs)
 - [toggleUI.cs](./toggleUI.cs)

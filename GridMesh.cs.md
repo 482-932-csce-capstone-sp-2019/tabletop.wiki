@@ -1,1 +1,0 @@
-The GridMesh class does not have any functions associated with it aside from Awake. This class generates a grid that is laid over the top of the map, showing the border between Tiles.
